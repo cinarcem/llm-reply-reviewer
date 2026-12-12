@@ -1,7 +1,7 @@
 [project]
 name = "llm-reply-reviewer"
 version = "0.1.0"
-description = "LLM-powered pre-send review of customer-service replies: request coverage, grammar, clarity, tone and risk, with eval-gated prompts."
+description = "LLM-powered pre-send review of customer-service replies: request coverage, grammar, clarity, tone and risk."
 readme = "README.md"
 authors = [
     { name = "Cem Çınar" }
@@ -10,6 +10,7 @@ requires-python = ">=3.13"
 dependencies = [
     "fastapi>=0.162.2",
     "pydantic>=2.14.3",
+    "pydantic-settings>=2.16.4",
     "uvicorn>=0.54.0",
 ]
 
@@ -41,6 +42,7 @@ target-version = "py313"
 [tool.mypy]
 strict = true
 files = ["src", "tests"]
+plugins = ["pydantic.mypy"]
 
 # Pytest
 [tool.pytest.ini_options]
